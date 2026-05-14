@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>משה יונה | קבלן שיפוצים ברמה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #0E0E0E;
+    --dark-2: #161616;
+    --dark-3: #1E1E1E;
+    --cream: #F5F0E8;
+    --text-muted: #888;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ===== NOISE TEXTURE ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span {
+    color: var(--white);
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 55%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 600px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  h1 .highlight {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 50px;
+    max-width: 480px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 16px 40px;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 40px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    position: absolute;
+    left: 60px;
+    bottom: 80px;
+    display: flex;
+    gap: 60px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* ===== SECTION BASICS ===== */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--dark-2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-img-inner {
+    font-size: 6rem;
+    opacity: 0.3;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 140px;
+    height: 140px;
+    background: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+  }
+
+  .badge-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+
+  .service-item::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== BEFORE/AFTER ===== */
+  .projects { background: var(--dark); }
+
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(255,255,255,0.05);
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .project-card:hover .ba-overlay { opacity: 1; }
+
+  .ba-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .ba-before, .ba-after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'Frank Ruhl Libre', serif;
+  }
+
+  .ba-before {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    color: rgba(255,255,255,0.06);
+    font-size: 5rem;
+  }
+
+  .ba-after {
+    background: linear-gradient(135deg, #1e1a12 0%, #252010 100%);
+    color: rgba(201,168,76,0.08);
+    font-size: 5rem;
+    clip-path: inset(0 50% 0 0);
+    transition: clip-path 0.5s ease;
+  }
+
+  .project-card:hover .ba-after {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  .ba-divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--gold);
+    z-index: 5;
+    transition: left 0.5s ease;
+  }
+
+  .project-card:hover .ba-divider { left: 100%; }
+
+  .ba-labels {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 14px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .ba-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    padding: 5px 10px;
+    font-weight: 700;
+  }
+
+  .ba-label.before-label {
+    background: rgba(0,0,0,0.7);
+    color: var(--text-muted);
+  }
+
+  .ba-label.after-label {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .ba-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(201,168,76,0.05);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 4;
+  }
+
+  /* Project room icons */
+  .room-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    z-index: 1;
+  }
+
+  .project-info {
+    padding: 24px;
+  }
+
+  .project-cat {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .project-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== PROCESS ===== */
+  .process {
+    background: var(--dark-3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .process::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .process-step {
+    background: var(--dark-2);
+    padding: 40px 30px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .process-step:hover { background: var(--dark); }
+
+  .step-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .step-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--dark-2); }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .test-card {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 36px;
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .test-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: 0 0 40px rgba(201,168,76,0.05);
+  }
+
+  .test-card::before {
+    content: '"';
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.07);
+    position: absolute;
+    top: 10px;
+    right: 24px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .test-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .test-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--cream);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .test-avatar {
+    width: 46px;
+    height: 46px;
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .test-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+  }
+
+  .test-location {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: var(--dark);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .cta-section h2 { position: relative; margin-bottom: 20px; }
+
+  .cta-section p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .cta-contact {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--dark-2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 20px 30px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .contact-item:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .contact-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    font-weight: 700;
+    direction: ltr;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark-3);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 120px; }
+    .hero-stats { left: 24px; gap: 30px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .projects-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-contact { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">משה יונה <span>| שיפוצים</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">אודות</a></li>
+    <li><a href="#projects">עבודות</a></li>
+    <li><a href="#process">תהליך</a></li>
+    <li><a href="#testimonials">המלצות</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">צור קשר</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">קבלן שיפוצים מורשה</div>
+    <h1>
+      שיפוצים
+      <span class="highlight">ברמה אחרת</span>
+    </h1>
+    <p class="hero-desc">
+      משה יונה — קבלן שיפוצים עם ניסיון של למעלה מ-15 שנה. מטבחים, חדרי אמבטיה, סלונים ועוד. כל פרויקט מטופל בדיוק, מקצועיות ואחריות מלאה.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">צפה בעבודות</button>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">קבל הצעת מחיר</button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">שנות ניסיון</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">300+</div>
+      <div class="stat-label">פרויקטים</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">לקוחות מרוצים</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-frame">
+      <div class="about-img-inner">🏗️</div>
+    </div>
+    <div class="about-badge">
+      <div class="badge-num">A+</div>
+      <div class="badge-text">דירוג<br>לקוחות</div>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <div class="section-tag">אודות</div>
+    <h2>המקצוע שלנו<br>הוא הבית שלכם</h2>
+    <p>
+      שמי משה יונה, קבלן שיפוצים מורשה עם ניסיון של למעלה מ-15 שנה בתחום. מתמחה בשיפוצים כוללים ומקיפים — מהתכנון ועד המסירה.
+    </p>
+    <p>
+      כל פרויקט מקבל יחס אישי ומלא. אני מאמין שהצלחת העבודה נמדדת בשביעות הרצון של הלקוח ובאיכות שתעמוד בזמן.
+    </p>
+
+    <div class="about-services">
+      <div class="service-item">שיפוץ מטבחים</div>
+      <div class="service-item">חדרי אמבטיה</div>
+      <div class="service-item">ריצוף וחיפויים</div>
+      <div class="service-item">צביעה וגבס</div>
+      <div class="service-item">עבודות אינסטלציה</div>
+      <div class="service-item">שיפוצים כוללים</div>
+      <div class="service-item">גגות ומרפסות</div>
+      <div class="service-item">נגרות ומיזגון</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / BEFORE-AFTER -->
+<section class="projects" id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-tag">פורטפוליו</div>
+      <h2>לפני ואחרי</h2>
+    </div>
+    <p style="color:var(--text-muted); max-width:320px; font-size:0.95rem; line-height:1.7;">
+      עברו עם העכבר מעל כל כרטיס לראות את השינוי המדהים
+    </p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Card 1 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">🪣</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🍳</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">מטבח</div>
+        <div class="project-title">שיפוץ מטבח מלא — רמת גן</div>
+        <div class="project-meta">ארונות, שיש, ריצוף, אינסטלציה • 3 שבועות</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">🚿</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🛁</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">אמבטיה</div>
+        <div class="project-title">חדר אמבטיה יוקרתי — תל אביב</div>
+        <div class="project-meta">אריחים, כלים סניטריים, חימום • 2 שבועות</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">🧱</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🛋️</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">סלון</div>
+        <div class="project-title">שיפוץ סלון ופינת אוכל — הרצליה</div>
+        <div class="project-meta">גבס, צביעה, ריצוף • 10 ימים</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">🏚️</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🏠</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">שיפוץ כולל</div>
+        <div class="project-title">דירת 4 חדרים שיפוץ כולל — חולון</div>
+        <div class="project-meta">כל חדרי הבית • 6 שבועות</div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">🌧️</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🌿</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">מרפסת</div>
+        <div class="project-title">שדרוג מרפסת גג — ראשון לציון</div>
+        <div class="project-meta">ריצוף, גידור, הצללה • 1 שבוע</div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="project-card reveal">
+      <div class="ba-container">
+        <div class="ba-before"><div class="room-icon">📦</div></div>
+        <div class="ba-after"><div class="room-icon" style="font-size:3.5rem;">🛏️</div></div>
+        <div class="ba-overlay"></div>
+        <div class="ba-divider"></div>
+        <div class="ba-labels">
+          <span class="ba-label after-label">אחרי</span>
+          <span class="ba-label before-label">לפני</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">חדר שינה</div>
+        <div class="project-title">חדר שינה ראשי — פתח תקווה</div>
+        <div class="project-meta">ארונות מובנים, גבס, תאורה • 12 ימים</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+    <div class="section-tag">איך עובדים</div>
+    <h2>התהליך שלנו</h2>
+    <p style="color:var(--text-muted); margin-top:14px;">פשוט, שקוף ומקצועי — מהרגע הראשון ועד מסירת המפתח</p>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">ייעוץ ראשוני</div>
+      <div class="step-desc">פגישה חינמית בנכס, הקשבה לצרכים שלכם וסיור ביחד בחלל.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">הצעת מחיר</div>
+      <div class="step-desc">הצעה מפורטת ושקופה — ללא הפתעות. כל פריט מפורט בנפרד.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">🔨</div>
+      <div class="step-title">ביצוע העבודה</div>
+      <div class="step-desc">צוות מקצועי, חומרים מהמשובחים, עמידה בלוחות זמנים.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-icon">🏆</div>
+      <div class="step-title">מסירה ואחריות</div>
+      <div class="step-desc">בדיקה מסכמת יחד עם הלקוח ואחריות מלאה על כל העבודה.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-tag">המלצות</div>
+    <h2>מה אומרים הלקוחות</h2>
+  </div>
+
+  <div class="test-grid">
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">משה שיפץ לנו את המטבח המלא — התוצאה מדהימה. עבד בנקיון, בזמן ובמחיר שהוסכם. לא רק קבלן, אדם עם ערכים. ממליצה בחום!</p>
+      <div class="test-author">
+        <div class="test-avatar">ר</div>
+        <div>
+          <div class="test-name">רחל כהן</div>
+          <div class="test-location">רמת גן</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">שיפוץ כולל של דירת 5 חדרים. משה ניהל את כל הצוות בצורה מקצועית להפליא. התקשורת הייתה מעולה לאורך כל הדרך. תודה רבה!</p>
+      <div class="test-author">
+        <div class="test-avatar">ד</div>
+        <div>
+          <div class="test-name">דוד לוי</div>
+          <div class="test-location">תל אביב</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">חיפשנו קבלן אמין ומצאנו הרבה יותר מכך. האמבטיה יצאה כמו מגזין עיצוב. כל שאלה נענתה, כל בעיה נפתרה. בהחלט נחזור!</p>
+      <div class="test-author">
+        <div class="test-avatar">מ</div>
+        <div>
+          <div class="test-name">מיכל אברהם</div>
+          <div class="test-location">הרצליה</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">מחיר הוגן, עבודה ברמה גבוהה ואיכות מעבר לציפיות. השכנים שלנו ביקשו את הטלפון שלו מיד. זה אומר הכל!</p>
+      <div class="test-author">
+        <div class="test-avatar">י</div>
+        <div>
+          <div class="test-name">יוסי מזרחי</div>
+          <div class="test-location">חולון</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">משה הגיע בדיוק בזמן, הסביר כל שלב, ולא עזב עד שהכל היה מושלם. לא שגרתי — יוצא דופן. ממליץ בכל הלב לכל מי שרוצה שיפוץ אמיתי.</p>
+      <div class="test-author">
+        <div class="test-avatar">א</div>
+        <div>
+          <div class="test-name">אבי שמואלי</div>
+          <div class="test-location">פתח תקווה</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">שיפוץ המרפסת יצא פנטסטי! ידענו שאנחנו בידיים טובות מהרגע הראשון. הבית שלנו נראה כמו חדש לגמרי. תודה משה!</p>
+      <div class="test-author">
+        <div class="test-avatar">ת</div>
+        <div>
+          <div class="test-name">תמר גולן</div>
+          <div class="test-location">ראשון לציון</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="section-tag" style="justify-content:center;">צרו קשר</div>
+  <h2>מוכנים להתחיל?</h2>
+  <p>השאירו פרטים ונחזור אליכם תוך 24 שעות עם הצעת מחיר חינמית</p>
+
+  <div class="cta-contact">
+    <a href="tel:050-0000000" class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">טלפון</div>
+        <div class="contact-value">050-000-0000</div>
+      </div>
+    </a>
+    <a href="https://wa.me/972500000000" class="contact-item" target="_blank">
+      <div class="contact-icon">💬</div>
+      <div>
+        <div class="contact-label">וואטסאפ</div>
+        <div class="contact-value">שלחו הודעה</div>
+      </div>
+    </a>
+    <a href="mailto:moshe@example.com" class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">אימייל</div>
+        <div class="contact-value">moshe@example.com</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">משה יונה שיפוצים</div>
+  <div class="footer-copy">© 2025 כל הזכויות שמורות | קבלן מורשה</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger siblings in same parent
+  document.querySelectorAll('.projects-grid, .test-grid, .process-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+</script>
+</body>
+</html>
